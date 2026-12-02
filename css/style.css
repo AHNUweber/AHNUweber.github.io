@@ -436,3 +436,11 @@ img { max-width: 100%; height: auto; border: 1px solid var(--line); }
 .aplayer .aplayer-list ol li .aplayer-list-title {
   color: var(--brass) !important;
 }
+
+.aplayer .aplayer-info,
+.aplayer .aplayer-list {
+  background: var(--bg-2) !important;
+}
+.aplayer .aplayer-list ol li {
+  border-top: 1px solid var(--line) !important;
+}
