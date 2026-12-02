@@ -415,3 +415,24 @@ img { max-width: 100%; height: auto; border: 1px solid var(--line); }
   .post-nav { grid-template-columns: 1fr; }
   .archive-tags { display: none; }
 }
+
+/* ============================================================ 
+   自定义播放器 APlayer 外观适配
+   ============================================================ */
+.aplayer {
+  background: var(--bg-2) !important;
+  color: var(--paper) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 0 !important; /* 直角 */
+  box-shadow: var(--shadow) !important;
+}
+.aplayer .aplayer-info .aplayer-music .aplayer-title {
+  color: var(--paper) !important;
+}
+.aplayer .aplayer-list ol li:hover,
+.aplayer .aplayer-list ol li.aplayer-list-light {
+  background: var(--bg-3) !important;
+}
+.aplayer .aplayer-list ol li .aplayer-list-title {
+  color: var(--brass) !important;
+}
