@@ -1,187 +1,121 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  
-  
-  <title>Archives | Hexo</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta property="og:type" content="website">
-<meta property="og:title" content="Hexo">
-<meta property="og:url" content="http://example.com/archives/index.html">
-<meta property="og:site_name" content="Hexo">
-<meta property="og:locale" content="en_US">
-<meta property="article:author" content="John Doe">
-<meta name="twitter:card" content="summary">
-  
-    <link rel="alternate" href="/atom.xml" title="Hexo" type="application/atom+xml">
-  
-  
-    <link rel="shortcut icon" href="/favicon.png">
-  
-  
-  
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Hexo">
+<title>Hexo</title>
+
+
+<link rel="icon" href="/img/favicon.svg">
+
+
+<!-- 主题样式（苏联工业风） -->
 <link rel="stylesheet" href="/css/style.css">
 
-  
-    
-<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
 
-  
-  
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
 
 <meta name="generator" content="Hexo 7.3.0"></head>
+<body class="layout-default">
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <!-- 构成主义几何徽章：红方块 + 黑三角 + 黄铜条 -->
+      <span class="brand-mark" aria-hidden="true">
+        <span class="bm-block"></span>
+        <span class="bm-tri"></span>
+        <span class="bm-bar"></span>
+      </span>
+      <span class="brand-text">
+        <strong>Hexo</strong>
+        
+      </span>
+    </a>
 
-<body>
-  <div id="container">
-    <div id="wrap">
-      <header id="header">
-  <div id="banner"></div>
-  <div id="header-outer" class="outer">
-    <div id="header-title" class="inner">
-      <h1 id="logo-wrap">
-        <a href="/" id="logo">Hexo</a>
-      </h1>
+    <button class="nav-toggle" id="nav-toggle" aria-label="切换菜单">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav">
       
-    </div>
-    <div id="header-inner" class="inner">
-      <nav id="main-nav">
-        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
         
-          <a class="main-nav-link" href="/">Home</a>
+          <a class="nav-link" href="/">首页</a>
         
-          <a class="main-nav-link" href="/archives">Archives</a>
+          <a class="nav-link" href="/archives/">归档</a>
         
-      </nav>
-      <nav id="sub-nav">
+          <a class="nav-link" href="/categories/">分类</a>
         
+          <a class="nav-link" href="/tags/">标签</a>
         
-          <a class="nav-icon" href="/atom.xml" title="RSS Feed"><span class="fa fa-rss"></span></a>
+          <a class="nav-link" href="/about/">关于</a>
         
-        <a class="nav-icon nav-search-btn" title="Search"><span class="fa fa-search"></span></a>
-      </nav>
-      <div id="search-form-wrap">
-        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="Search"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="http://example.com"></form>
+      
+      <div class="search-box">
+        <input type="search" id="search-input" placeholder="检索站内文章…" autocomplete="off">
+        <div class="search-result" id="search-result"></div>
       </div>
-    </div>
+    </nav>
   </div>
+  <div class="header-rule" aria-hidden="true"></div>
 </header>
 
-      <div class="outer">
-        <section id="main">
-  
-  
-    
-    
-      
-      
-      <section class="archives-wrap">
-        <div class="archive-year-wrap">
-          <a href="/archives/2026" class="archive-year">2026</a>
-        </div>
-        <div class="archives">
-    
-    <article class="archive-article archive-type-post">
-  <div class="archive-article-inner">
-    <header class="archive-article-header">
-      <a href="/2026/12/02/hello-world/" class="archive-article-date">
-  <time class="dt-published" datetime="2026-12-02T03:23:19.356Z" itemprop="datePublished">Dec 2</time>
-</a>
-      
-  
-    <h1 itemprop="name">
-      <a class="archive-article-title" href="/2026/12/02/hello-world/">Hello World</a>
-    </h1>
-  
 
-    </header>
-  </div>
-</article>
-  
-  
-    </div></section>
-  
+  <main class="site-main">
+    
 
+<section class="archive-page">
+  <header class="page-head">
+    <h1 class="page-title">归档 · 全量记录</h1>
+    <p class="page-sub">共 1 篇文章，按年份编组</p>
+  </header>
 
-</section>
+  
+    <div class="archive-group">
+      <div class="archive-year">
+        <span class="year-badge">2026</span>
+        <span class="year-count">1 篇</span>
+      </div>
+      <ul class="archive-list">
         
-          <aside id="sidebar">
-  
-    
-
-  
-    
-
-  
-    
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title">Archives</h3>
-    <div class="widget">
-      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">December 2026</a></li></ul>
-    </div>
-  </div>
-
-
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title">Recent Posts</h3>
-    <div class="widget">
-      <ul>
-        
-          <li>
-            <a href="/2026/12/02/hello-world/">Hello World</a>
+          <li class="archive-item">
+            <span class="archive-date">12-02</span>
+            <a class="archive-link" href="/2026/12/02/hello-world/">Hello World</a>
+            
           </li>
         
       </ul>
     </div>
-  </div>
+  
+</section>
 
-  
-</aside>
-        
-      </div>
-      <footer id="footer">
-  
-  <div class="outer">
-    <div id="footer-info" class="inner">
+
+
+
+  </main>
+
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <div class="footer-title">Hexo</div>
+      <p class="footer-slogan">纪律 · 秩序 · 构筑</p>
+    </div>
+    <div class="footer-col">
+      <p>© 2026 John Doe</p>
+      <p>Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> · Theme <a href="https://github.com/" target="_blank" rel="noopener">Soviet Industrial</a></p>
       
-      &copy; 2026 John Doe<br>
-      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
     </div>
   </div>
+  <div class="footer-rule" aria-hidden="true"></div>
 </footer>
 
-    </div>
-    <nav id="mobile-nav">
-  
-    <a href="/" class="mobile-nav-link">Home</a>
-  
-    <a href="/archives" class="mobile-nav-link">Archives</a>
-  
-</nav>
-    
 
-
-<script src="/js/jquery-3.6.4.min.js"></script>
-
-
-
-  
-<script src="/fancybox/jquery.fancybox.min.js"></script>
-
-
-
-
-<script src="/js/script.js"></script>
-
-
-
-
-
-  </div>
+  <!-- 站内检索数据（标题 / 摘要 / 路径） -->
+  <script>
+    window.__SITE__ = {
+      title: "Hexo",
+      posts: [{"title":"Hello World","path":"2026/12/02/hello-world/","excerpt":"","date":"2026-12-02"}]
+    };
+  </script>
+  <script src="/js/main.js"></script>
 </body>
 </html>
