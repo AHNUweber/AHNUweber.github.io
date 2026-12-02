@@ -73,11 +73,37 @@
       <span class="hero-chip">标签 0 枚</span>
     </div>
     
-    <!-- 音乐播放器 -->
+    <!-- 纯 HTML 音乐播放器 -->
     <div style="margin-top: 25px; max-width: 480px;">
-      {% meting "2098582521" "netease" "playlist" "theme:#b23227" "preload:none" "listmaxheight:160px" %}
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.css">
+      <div class="aplayer" id="aplayer-index"></div>
+      
+      <script src="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/meting@2.0.1/dist/Meting.min.js"></script>
+      
+      <script>
+        const ap = new APlayer({
+          container: document.getElementById('aplayer-index'),
+          theme: '#b23227',
+          preload: 'none',
+          listFolded: true,
+          listMaxHeight: '160px'
+        });
+        fetch('https://api.injahow.cn/meting/?type=playlist&id=2098582521')
+          .then(res => res.json())
+          .then(data => {
+            ap.list.add(data);
+          });
+      </script>
     </div>
+    
   </div>
+</section>
+
+<section class="post-list">
+  
+    ...
+  
 </section>
 
 <section class="post-list">
