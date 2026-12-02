@@ -111,10 +111,12 @@
           <span class="hero-chip">标签 5 枚</span>
         </div>
         
-        <div id="music-player-container" style="margin-top: 25px; max-width: 480px; display: none;">
+        <!-- 本地音乐播放器 -->
+        <div id="music-player-container" style="margin-top: 25px; max-width: 480px;">
           <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.css">
           <div class="aplayer" id="aplayer-index"></div>
           <script src="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.js"></script>
+          
           <script>
             window.addEventListener('DOMContentLoaded', function() {
               const ap = new APlayer({
@@ -122,17 +124,15 @@
                 theme: '#b23227',
                 preload: 'none',
                 listFolded: true,
-                listMaxHeight: '160px'
-              });
-              fetch('https://api.i-meto.com/meting/api?server=netease&type=playlist&id=2098582521')
-                .then(res => res.json())
-                .then(data => {
-                  if (data && data.length > 0) {
-                    ap.list.add(data);
-                    document.getElementById('music-player-container').style.display = 'block';
+                listMaxHeight: '160px',
+                audio: [
+                  {
+                    name: 'Sample This',              // 歌曲名
+                    artist: '404NFD',                 // 歌手名
+                    url: '/music/Samplethis.mp3'      // 绝对路径，对应 source/music 目录
                   }
-                })
-                .catch(err => console.log('音乐加载失败:', err));
+                ]
+              });
             });
           </script>
         </div>
