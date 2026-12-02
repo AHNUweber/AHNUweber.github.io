@@ -540,3 +540,57 @@ img { max-width: 100%; height: auto; border: 1px solid var(--line); }
     justify-content: center;
   }
 }
+
+/* ==========================================
+   左侧友链面板 (SYS.LINKS)
+   ========================================== */
+.friend-links-panel {
+  background-color: var(--bg-2);
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  margin-top: 30px; /* 和上面的日历拉开距离 */
+}
+
+.friend-links-title {
+  color: var(--brass);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+
+.friend-links-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.friend-links-list li {
+  margin-bottom: 12px;
+}
+
+.friend-links-list a {
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  transition: all 0.2s;
+}
+
+/* 鼠标悬浮时变成黄铜色，并且向右滑动一点点 */
+.friend-links-list a:hover {
+  color: var(--brass);
+  transform: translateX(5px); 
+}
+
+/* 移动端适配 */
+@media (max-width: 900px) {
+  .friend-links-panel {
+    margin-top: 20px;
+  }
+}
