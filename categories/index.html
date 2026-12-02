@@ -18,7 +18,7 @@
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body class="layout-categories">
 
-  <!-- 全局视频背景：必须放在 body 内部的最上方 -->
+  <!-- 动态视频背景 -->
   <video autoplay loop muted playsinline id="bg-video">
     <source src="/video/kuroha3.mp4" type="video/mp4">
   </video>
@@ -109,5 +109,77 @@
     };
   </script>
   <script src="/js/main.js"></script>
+
+  <!-- 🪄 鼠标动效脚本 -->
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // ==========================================
+    // 设置参数区（你可以自己改）
+    // ==========================================
+    const effectType = 'A'; // 选 A 是星光拖尾，选 B 是粉色光晕，选 'OFF' 关闭
+    const starColor = '#ff8fa3'; // 星星的颜色（樱花粉）
+    const glowColor = 'rgba(255, 143, 163, 0.5)'; // 光晕颜色（带透明度的粉色）
+
+    if (effectType === 'OFF') return;
+
+    if (effectType === 'A') {
+      // === 特效 A：星光拖尾 ===
+      document.addEventListener('mousemove', function(e) {
+        if (Math.random() > 0.5) { // 限制一下数量，防止卡顿
+          let star = document.createElement('div');
+          star.innerHTML = '✦'; // 星星符号，也可以换成 ✨ 或 💖
+          star.style.position = 'fixed';
+          star.style.left = e.clientX + 'px';
+          star.style.top = e.clientY + 'px';
+          star.style.color = starColor;
+          star.style.fontSize = (Math.random() * 10 + 10) + 'px';
+          star.style.pointerEvents = 'none';
+          star.style.zIndex = '9999';
+          star.style.transition = 'all 1s ease-out';
+          star.style.opacity = '1';
+          
+          document.body.appendChild(star);
+
+          // 动画：向下飘落并消失
+          setTimeout(() => {
+            star.style.transform = `translate(${Math.random() * 40 - 20}px, 40px) scale(0)`;
+            star.style.opacity = '0';
+          }, 10);
+
+          // 动画结束后删除元素
+          setTimeout(() => {
+            star.remove();
+          }, 1000);
+        }
+      });
+    }
+
+    if (effectType === 'B') {
+      // === 特效 B：粉色光晕跟随 ===
+      let glow = document.createElement('div');
+      glow.style.position = 'fixed';
+      glow.style.width = '300px';
+      glow.style.height = '300px';
+      glow.style.borderRadius = '50%';
+      glow.style.background = `radial-gradient(circle, ${glowColor} 0%, transparent 70%)`;
+      glow.style.pointerEvents = 'none';
+      glow.style.zIndex = '-50'; // 在内容后面，背景前面
+      glow.style.transform = 'translate(-50%, -50%)';
+      glow.style.transition = 'opacity 0.3s ease';
+      glow.style.opacity = '0';
+      document.body.appendChild(glow);
+
+      document.addEventListener('mousemove', function(e) {
+        glow.style.opacity = '1';
+        glow.style.left = e.clientX + 'px';
+        glow.style.top = e.clientY + 'px';
+      });
+
+      document.addEventListener('mouseleave', function() {
+        glow.style.opacity = '0';
+      });
+    }
+  });
+  </script>
 </body>
 </html>
