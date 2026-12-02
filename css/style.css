@@ -255,3 +255,26 @@ body::before {
   position: relative;
   z-index: 10;
 }
+
+/* ==========================================
+   全站鼠标星光拖尾特效
+   ========================================== */
+.mouse-star {
+  position: fixed;
+  pointer-events: none;
+  z-index: 999999; /* 极高层级，防遮挡 */
+  font-size: 16px;
+  color: #ff8fa3; /* 樱花粉 */
+  animation: star-fall 1s linear forwards;
+}
+
+@keyframes star-fall {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(30px) scale(0) rotate(180deg);
+  }
+}
