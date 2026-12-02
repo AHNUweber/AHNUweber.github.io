@@ -74,26 +74,34 @@
     </div>
     
     <!-- 纯 HTML 音乐播放器 -->
-    <div style="margin-top: 25px; max-width: 480px;">
+    <div id="music-player-container" style="margin-top: 25px; max-width: 480px; display: none;">
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.css">
       <div class="aplayer" id="aplayer-index"></div>
       
       <script src="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.js"></script>
-      <script src="https://cdn.jsdelivr.net/npm/meting@2.0.1/dist/Meting.min.js"></script>
-      
       <script>
-        const ap = new APlayer({
-          container: document.getElementById('aplayer-index'),
-          theme: '#b23227',
-          preload: 'none',
-          listFolded: true,
-          listMaxHeight: '160px'
-        });
-        fetch('https://api.injahow.cn/meting/?type=playlist&id=2098582521')
-          .then(res => res.json())
-          .then(data => {
-            ap.list.add(data);
+        // 等页面加载完再初始化
+        window.addEventListener('DOMContentLoaded', function() {
+          const ap = new APlayer({
+            container: document.getElementById('aplayer-index'),
+            theme: '#b23227',
+            preload: 'none',
+            listFolded: true,
+            listMaxHeight: '160px'
           });
+
+          // 使用更稳定的 API 获取歌单
+          fetch('https://api.i-meto.com/meting/api?server=netease&type=playlist&id=2098582521')
+            .then(res => res.json())
+            .then(data => {
+              if (data && data.length > 0) {
+                ap.list.add(data);
+                // 只有拿到数据了，才把播放器显示出来
+                document.getElementById('music-player-container').style.display = 'block';
+              }
+            })
+            .catch(err => console.log('音乐加载失败:', err));
+        });
       </script>
     </div>
     
