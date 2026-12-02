@@ -444,3 +444,99 @@ img { max-width: 100%; height: auto; border: 1px solid var(--line); }
 .aplayer .aplayer-list ol li {
   border-top: 1px solid var(--line) !important;
 }
+
+/* ==========================================
+   左侧日历布局适配 & 工业风日历 
+   ========================================== */
+.home-layout {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+.home-sidebar {
+  width: 280px; /* 固定日历宽度 */
+  flex-shrink: 0;
+  position: sticky;
+  top: 30px;
+}
+
+.home-main {
+  flex-grow: 1;
+  max-width: 1080px;
+  min-width: 0;
+}
+
+/* 日历本体样式 */
+.vanilla-calendar {
+  background-color: var(--bg-2) !important;
+  border: 2px solid var(--line) !important;
+  box-shadow: var(--shadow) !important;
+  border-radius: 0 !important;
+  font-family: var(--font-mono) !important;
+  width: 100% !important;
+  padding: 15px !important;
+}
+
+/* 暴力干掉内部白色背景 */
+.vanilla-calendar * {
+  background-color: transparent !important;
+  border-color: var(--line) !important;
+  border-radius: 0 !important;
+}
+
+/* 头部（年月和左右箭头） */
+.vanilla-calendar-header {
+  color: var(--brass) !important;
+  margin-bottom: 15px !important;
+}
+.vanilla-calendar-header__content {
+  color: var(--brass) !important;
+  font-weight: bold !important;
+}
+.vanilla-calendar-arrow {
+  fill: var(--brass) !important;
+  stroke: var(--brass) !important;
+}
+
+/* 星期几 */
+.vanilla-calendar-week__day {
+  color: var(--muted) !important;
+  font-weight: normal !important;
+}
+
+/* 日期格子 */
+.vanilla-calendar-day__btn {
+  color: var(--paper) !important;
+  font-family: var(--font-mono) !important;
+}
+.vanilla-calendar-day__btn:hover {
+  background-color: var(--bg-3) !important;
+  color: var(--brass) !important;
+}
+.vanilla-calendar-day__btn_today {
+  color: var(--red) !important;
+  font-weight: bold !important;
+  border: 1px solid var(--red) !important;
+}
+.vanilla-calendar-day__btn_selected {
+  background-color: var(--red) !important;
+  color: var(--paper) !important;
+}
+
+/* 移动端响应式 */
+@media (max-width: 900px) {
+  .home-layout {
+    flex-direction: column;
+  }
+  .home-sidebar {
+    width: 100%;
+    position: static;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+  }
+}
