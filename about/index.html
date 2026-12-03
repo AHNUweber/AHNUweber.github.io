@@ -127,25 +127,41 @@
   <script>
     window.__SITE__ = {
       title: "AHNUweber 的博客",
-      posts: [{"title":"安徽师范大学教务系统 XXE 漏洞分析：HTML 转 docx 接口导致 K8s 集群凭据泄露","path":"2026/12/02/安徽师范大学教务系统XXE漏洞分析/","excerpt":"2026 年 10 月，我在对安徽师范大学综合教务系统（jw.ahnu.edu.cn）进行授权测试时，发现其学生端的「HTML 转 docx」文档转换接口存在 XXE 外部实体注入（CWE-611）。","date":"2026-12-02"}]
+      posts: [{"title":"http协议（表层）","path":"2026/12/03/http协议基础层：协议本身/","excerpt":"","date":"2026-12-03"},{"title":"安徽师范大学教务系统 XXE 漏洞分析：HTML 转 docx 接口导致 K8s 集群凭据泄露","path":"2026/12/02/安徽师范大学教务系统XXE漏洞分析/","excerpt":"2026 年 10 月，我在对安徽师范大学综合教务系统（jw.ahnu.edu.cn）进行授权测试时，发现其学生端的「HTML 转 docx」文档转换接口存在 XXE 外部实体注入（CWE-611）。","date":"2026-12-02"}]
     };
   </script>
   <script src="/js/main.js"></script>
 
   <!-- 全站鼠标星光特效 -->
   <script>
-  document.addEventListener('mousemove', function(e) {
-    if (Math.random() > 0.6) {
-      const star = document.createElement('div');
-      star.className = 'mouse-star';
-      star.innerHTML = '✦';
-      star.style.left = e.clientX + 'px';
-      star.style.top = e.clientY + 'px';
-      document.body.appendChild(star);
-      
-      setTimeout(() => star.remove(), 1000);
+  (function() {
+    // 确保只有在支持鼠标的设备上才运行
+    if (window.matchMedia("(pointer: fine)").matches) {
+      document.addEventListener('mousemove', function(e) {
+        if (Math.random() > 0.6) {
+          const star = document.createElement('div');
+          star.className = 'mouse-star';
+          // 随机换几种可爱符号
+          const symbols = ['✦', '✨', '🌸', '💖'];
+          star.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+          
+          // 使用 clientX/Y 确保不管滚动到哪里，星星都跟着鼠标
+          star.style.left = e.clientX + 'px';
+          star.style.top = e.clientY + 'px';
+          
+          // 随机大小
+          star.style.fontSize = (Math.random() * 10 + 10) + 'px';
+          
+          document.body.appendChild(star);
+          
+          // 动画结束后清理节点
+          setTimeout(() => {
+            star.remove();
+          }, 1000);
+        }
+      }, { passive: true });
     }
-  });
+  })();
   </script>
 </body>
 </html>

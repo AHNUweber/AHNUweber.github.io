@@ -112,9 +112,9 @@
           <p class="hero-desc">sudo rm -rf/limits</p>
         
         <div class="hero-meta">
-          <span class="hero-chip">全站文章 1 篇</span>
-          <span class="hero-chip">分类 1 个</span>
-          <span class="hero-chip">标签 5 枚</span>
+          <span class="hero-chip">全站文章 2 篇</span>
+          <span class="hero-chip">分类 2 个</span>
+          <span class="hero-chip">标签 7 枚</span>
         </div>
         
         <!-- 本地音乐播放器 -->
@@ -151,6 +151,39 @@
           <div class="card-date">
             <span class="date-day">01</span>
             <span class="date-ym">NO. 01</span>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">
+              <a href="/2026/12/03/http%E5%8D%8F%E8%AE%AE%E5%9F%BA%E7%A1%80%E5%B1%82%EF%BC%9A%E5%8D%8F%E8%AE%AE%E6%9C%AC%E8%BA%AB/">http协议（表层）</a>
+            </h2>
+            
+            <div class="card-meta">
+              
+                <span class="meta-item">
+                  分类：
+                  
+                    <a href="/categories/%E7%BD%91%E7%BB%9C%E5%8D%8F%E8%AE%AE/">网络协议</a>
+                  
+                </span>
+              
+              
+                <span class="meta-item tags">
+                  
+                    <a class="tag" href="/tags/http/">#http</a>
+                  
+                    <a class="tag" href="/tags/http%E5%8D%8F%E8%AE%AE/">#http协议</a>
+                  
+                </span>
+              
+              <a class="card-more" href="/2026/12/03/http%E5%8D%8F%E8%AE%AE%E5%9F%BA%E7%A1%80%E5%B1%82%EF%BC%9A%E5%8D%8F%E8%AE%AE%E6%9C%AC%E8%BA%AB/">阅读全文 →</a>
+            </div>
+          </div>
+        </article>
+      
+        <article class="post-card">
+          <div class="card-date">
+            <span class="date-day">02</span>
+            <span class="date-ym">NO. 02</span>
           </div>
           <div class="card-body">
             <h2 class="card-title">
@@ -216,25 +249,41 @@
   <script>
     window.__SITE__ = {
       title: "AHNUweber 的博客",
-      posts: [{"title":"安徽师范大学教务系统 XXE 漏洞分析：HTML 转 docx 接口导致 K8s 集群凭据泄露","path":"2026/12/02/安徽师范大学教务系统XXE漏洞分析/","excerpt":"2026 年 10 月，我在对安徽师范大学综合教务系统（jw.ahnu.edu.cn）进行授权测试时，发现其学生端的「HTML 转 docx」文档转换接口存在 XXE 外部实体注入（CWE-611）。","date":"2026-12-02"}]
+      posts: [{"title":"http协议（表层）","path":"2026/12/03/http协议基础层：协议本身/","excerpt":"","date":"2026-12-03"},{"title":"安徽师范大学教务系统 XXE 漏洞分析：HTML 转 docx 接口导致 K8s 集群凭据泄露","path":"2026/12/02/安徽师范大学教务系统XXE漏洞分析/","excerpt":"2026 年 10 月，我在对安徽师范大学综合教务系统（jw.ahnu.edu.cn）进行授权测试时，发现其学生端的「HTML 转 docx」文档转换接口存在 XXE 外部实体注入（CWE-611）。","date":"2026-12-02"}]
     };
   </script>
   <script src="/js/main.js"></script>
 
   <!-- 全站鼠标星光特效 -->
   <script>
-  document.addEventListener('mousemove', function(e) {
-    if (Math.random() > 0.6) {
-      const star = document.createElement('div');
-      star.className = 'mouse-star';
-      star.innerHTML = '✦';
-      star.style.left = e.clientX + 'px';
-      star.style.top = e.clientY + 'px';
-      document.body.appendChild(star);
-      
-      setTimeout(() => star.remove(), 1000);
+  (function() {
+    // 确保只有在支持鼠标的设备上才运行
+    if (window.matchMedia("(pointer: fine)").matches) {
+      document.addEventListener('mousemove', function(e) {
+        if (Math.random() > 0.6) {
+          const star = document.createElement('div');
+          star.className = 'mouse-star';
+          // 随机换几种可爱符号
+          const symbols = ['✦', '✨', '🌸', '💖'];
+          star.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+          
+          // 使用 clientX/Y 确保不管滚动到哪里，星星都跟着鼠标
+          star.style.left = e.clientX + 'px';
+          star.style.top = e.clientY + 'px';
+          
+          // 随机大小
+          star.style.fontSize = (Math.random() * 10 + 10) + 'px';
+          
+          document.body.appendChild(star);
+          
+          // 动画结束后清理节点
+          setTimeout(() => {
+            star.remove();
+          }, 1000);
+        }
+      }, { passive: true });
     }
-  });
+  })();
   </script>
 </body>
 </html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="sudo rm -rf/limits">
+<title>AHNUweber 的博客 — 渗透测试和一些ctf的知识</title>
+
+
+<link rel="icon" href="/img/favicon.svg">
+
+
+<!-- 主题样式（苏联工业风） -->
+<link rel="stylesheet" href="/css/style.css">
+
+
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body class="layout-default">
+
+  <!-- 动态视频背景 -->
+  <video autoplay loop muted playsinline id="bg-video">
+    <source src="/video/kuroha3.mp4" type="video/mp4">
+  </video>
+
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <!-- 构成主义几何徽章：红方块 + 黑三角 + 黄铜条 -->
+      <span class="brand-mark" aria-hidden="true">
+        <span class="bm-block"></span>
+        <span class="bm-tri"></span>
+        <span class="bm-bar"></span>
+      </span>
+      <span class="brand-text">
+        <strong>AHNUweber 的博客</strong>
+        <em>渗透测试和一些ctf的知识</em>
+      </span>
+    </a>
+
+    <button class="nav-toggle" id="nav-toggle" aria-label="切换菜单">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav">
+      
+        
+          <a class="nav-link" href="/">首页</a>
+        
+          <a class="nav-link" href="/archives/">归档</a>
+        
+          <a class="nav-link" href="/categories/">分类</a>
+        
+          <a class="nav-link" href="/tags/">标签</a>
+        
+          <a class="nav-link" href="/about/">关于</a>
+        
+      
+      <div class="search-box">
+        <input type="search" id="search-input" placeholder="检索站内文章…" autocomplete="off">
+        <div class="search-result" id="search-result"></div>
+      </div>
+    </nav>
+  </div>
+  <div class="header-rule" aria-hidden="true"></div>
+</header>
+
+
+  <main class="site-main">
+    <section class="taxonomy-page">
+  <header class="page-head">
+    <h1 class="page-title">标签：#</h1>
+    <p class="page-sub">该标签下 1 篇文章</p>
+  </header>
+
+  <section class="post-list">
+    
+      <article class="post-card">
+        <div class="card-date">
+          <span class="date-day">03</span>
+          <span class="date-ym">2026 / 12</span>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title"><a href="/2026/12/03/http%E5%8D%8F%E8%AE%AE%E5%9F%BA%E7%A1%80%E5%B1%82%EF%BC%9A%E5%8D%8F%E8%AE%AE%E6%9C%AC%E8%BA%AB/">http协议（表层）</a></h2>
+          
+        </div>
+      </article>
+    
+  </section>
+
+  
+
+</section>
+
+  </main>
+
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <div class="footer-title">AHNUweber 的博客</div>
+      <p class="footer-slogan">纪律 · 秩序 · 构筑</p>
+    </div>
+    <div class="footer-col">
+      <p>© 2026 AHNUweber 的博客</p>
+      <p>Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> · Theme <a href="https://github.com/" target="_blank" rel="noopener">Soviet Industrial</a></p>
+      
+    </div>
+  </div>
+  <div class="footer-rule" aria-hidden="true"></div>
+</footer>
+
+
+  <!-- 站内检索数据（标题 / 摘要 / 路径） -->
+  <script>
+    window.__SITE__ = {
+      title: "AHNUweber 的博客",
+      posts: [{"title":"http协议（表层）","path":"2026/12/03/http协议基础层：协议本身/","excerpt":"","date":"2026-12-03"},{"title":"安徽师范大学教务系统 XXE 漏洞分析：HTML 转 docx 接口导致 K8s 集群凭据泄露","path":"2026/12/02/安徽师范大学教务系统XXE漏洞分析/","excerpt":"2026 年 10 月，我在对安徽师范大学综合教务系统（jw.ahnu.edu.cn）进行授权测试时，发现其学生端的「HTML 转 docx」文档转换接口存在 XXE 外部实体注入（CWE-611）。","date":"2026-12-02"}]
+    };
+  </script>
+  <script src="/js/main.js"></script>
+
+  <!-- 全站鼠标星光特效 -->
+  <script>
+  (function() {
+    // 确保只有在支持鼠标的设备上才运行
+    if (window.matchMedia("(pointer: fine)").matches) {
+      document.addEventListener('mousemove', function(e) {
+        if (Math.random() > 0.6) {
+          const star = document.createElement('div');
+          star.className = 'mouse-star';
+          // 随机换几种可爱符号
+          const symbols = ['✦', '✨', '🌸', '💖'];
+          star.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+          
+          // 使用 clientX/Y 确保不管滚动到哪里，星星都跟着鼠标
+          star.style.left = e.clientX + 'px';
+          star.style.top = e.clientY + 'px';
+          
+          // 随机大小
+          star.style.fontSize = (Math.random() * 10 + 10) + 'px';
+          
+          document.body.appendChild(star);
+          
+          // 动画结束后清理节点
+          setTimeout(() => {
+            star.remove();
+          }, 1000);
+        }
+      }, { passive: true });
+    }
+  })();
+  </script>
+</body>
+</html>
